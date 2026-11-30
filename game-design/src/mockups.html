@@ -1,0 +1,413 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Mosaic Rush Mockups</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2b2350; --ink2:#6a6390; --gold:#ffc83d; --gold2:#f59e0b; --green:#2fd27a; --green2:#16a35a;
+  --pink:#ff5fa2; --purple:#7b4dff; --purple2:#5a2fe0; --sky:#e9e6ff; --card:#ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1d1838;font-family:'Fredoka','Noto Color Emoji',sans-serif;color:var(--ink);padding:30px;display:flex;flex-wrap:wrap;gap:30px}
+.phone{width:390px;height:844px;position:relative;overflow:hidden;border-radius:0;background:var(--sky)}
+.status{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-weight:600;font-size:15px;position:relative;z-index:5}
+.status.light{color:#fff}
+/* beads */
+.grid{display:grid;gap:1px}
+.b{border-radius:50%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.8) 0 14%,rgba(255,255,255,0) 34%),var(--c);box-shadow:inset 0 -1.5px 0 rgba(0,0,0,.2)}
+.e{border-radius:3px;background:#dcd8ee;position:relative}
+.e::after{content:"";position:absolute;inset:34%;border-radius:50%;background:var(--c);opacity:.55}
+.e.plain::after{display:none}
+/* pills */
+.hud{display:flex;justify-content:space-between;align-items:center;padding:4px 14px;gap:8px;position:relative;z-index:5}
+.pill{display:flex;align-items:center;gap:6px;background:rgba(43,35,80,.85);color:#fff;border-radius:20px;padding:4px 12px 4px 6px;font-weight:600;font-size:15px;height:32px}
+.pill .ic{font-size:20px}
+.pill .plus{background:var(--green);border-radius:50%;width:18px;height:18px;display:grid;place-items:center;font-size:14px;margin-left:2px}
+.btn{border:none;border-radius:18px;font-family:inherit;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 5px 0 rgba(0,0,0,.22)}
+.btn.green{background:linear-gradient(#4ff09a,#1fbf68)}
+.btn.gold{background:linear-gradient(#ffe07a,#f5a70b);color:#5a3200}
+.btn.purple{background:linear-gradient(#9b75ff,#6236f0)}
+.btn.pink{background:linear-gradient(#ff8cc0,#ff3d8b)}
+.btn.ghost{background:rgba(255,255,255,.18);box-shadow:none}
+.tag{position:absolute;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;color:#fff;background:var(--pink)}
+.adbadge{display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#16a35a;border-radius:6px;font-size:12px;padding:1px 6px;font-weight:700}
+.note{position:absolute;right:8px;background:#fffbe6;border:2px dashed #f5a70b;color:#7a4a00;font-size:11px;font-weight:600;padding:4px 7px;border-radius:8px;max-width:150px;z-index:20;line-height:1.25;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.note.l{left:8px;right:auto}
+</style>
+</head>
+<body>
+
+<!-- ============ 1. GAMEPLAY ============ -->
+<div class="phone" id="s1" style="background:linear-gradient(#cfc8ff 0%,#e9e6ff 30%,#f3f1ff 100%)">
+  <div class="status"><span>9:41</span><span>●●● ᯤ ▮</span></div>
+  <div class="hud">
+    <div class="pill"><span class="ic">🪙</span>2,480<span class="plus">+</span></div>
+    <div class="pill" style="padding:4px 14px;background:var(--purple)">Level 48</div>
+    <div class="pill"><span class="ic">❤️</span>5</div>
+  </div>
+  <!-- progress -->
+  <div style="margin:10px 22px 0;position:relative">
+    <div style="height:16px;background:#fff;border-radius:10px;box-shadow:inset 0 2px 3px rgba(0,0,0,.1);overflow:hidden">
+      <div style="width:72%;height:100%;background:linear-gradient(90deg,#ff5fa2,#ffc83d);border-radius:10px"></div>
+    </div>
+    <div style="position:absolute;top:-6px;left:40%;font-size:22px">⭐</div>
+    <div style="position:absolute;top:-6px;left:66%;font-size:22px">⭐</div>
+    <div style="position:absolute;top:-6px;left:92%;font-size:22px;filter:grayscale(1);opacity:.5">⭐</div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--ink2);margin-top:4px"><span>🌅 Sunset Sail</span><span>72% painted</span></div>
+  </div>
+  <!-- board -->
+  <div id="boardWrap" style="position:relative;margin:12px auto 0;width:340px;height:340px">
+    <div style="position:absolute;inset:0;border-radius:26px;background:#3a2f6b;box-shadow:0 8px 0 #241c4a, 0 14px 24px rgba(40,20,90,.35)"></div>
+    <div id="track" style="position:absolute;inset:6px;border-radius:21px;background:repeating-linear-gradient(45deg,#4b3f86 0 8px,#43387a 8px 16px)"></div>
+    <div id="board" style="position:absolute;left:25px;top:25px;width:290px;height:290px;background:#fff;border-radius:10px;padding:1px"></div>
+    <!-- launcher -->
+    <div style="position:absolute;top:-16px;left:150px;width:40px;height:30px;background:linear-gradient(#ffe07a,#f5a70b);border-radius:8px 8px 14px 14px;box-shadow:0 3px 0 #b56d00;display:grid;place-items:center;font-size:16px">⬇️</div>
+  </div>
+  <!-- combo -->
+  <div style="position:absolute;top:252px;left:20px;transform:rotate(-10deg);font-size:30px;font-weight:700;color:#fff;text-shadow:0 3px 0 #ff3d8b,0 0 14px #ff5fa2;-webkit-text-stroke:1px #c2185b">COMBO ×4!</div>
+  <div style="position:absolute;top:300px;right:30px;font-size:22px;font-weight:700;color:#ffc83d;text-shadow:0 2px 0 #8a4b00">+120 🪙</div>
+  <!-- tray -->
+  <div style="margin:22px 14px 0;background:#fff;border-radius:20px;padding:10px;box-shadow:0 5px 0 #c8c0f0">
+    <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--ink2);margin:0 4px 6px"><span>TRAY 3/5</span><span style="color:#ff3d8b">⚠️ keep 1 free!</span></div>
+    <div id="tray" style="display:flex;gap:8px;justify-content:center"></div>
+  </div>
+  <!-- piece pool -->
+  <div id="pool" style="margin:12px 14px 0;height:118px;position:relative"></div>
+  <!-- boosters -->
+  <div id="boosters" style="position:absolute;bottom:18px;left:0;right:0;display:flex;justify-content:center;gap:14px"></div>
+</div>
+
+<!-- ============ 2. HOME / MAP ============ -->
+<div class="phone" id="s2" style="background:linear-gradient(#7fd8ff 0%,#9fe7e1 35%,#ffe9b0 70%,#ffd38a 100%)">
+  <div class="status"><span>9:41</span><span>●●● ᯤ ▮</span></div>
+  <div class="hud">
+    <div style="display:flex;align-items:center;gap:6px">
+      <div style="width:40px;height:40px;border-radius:50%;background:#fff;border:3px solid var(--purple);display:grid;place-items:center;font-size:24px">🦊</div>
+      <div class="pill" style="height:28px;font-size:13px">🔥 7-day streak</div>
+    </div>
+    <div style="display:flex;gap:6px">
+      <div class="pill"><span class="ic">🪙</span>2,480</div>
+      <div class="pill"><span class="ic">❤️</span>5</div>
+    </div>
+  </div>
+  <!-- world title -->
+  <div style="text-align:center;margin-top:8px">
+    <div style="display:inline-block;background:#fff;border-radius:16px;padding:4px 16px;font-weight:700;color:var(--purple2);box-shadow:0 4px 0 rgba(0,0,0,.1)">World 3 · Candy Coast 🍭</div>
+  </div>
+  <svg id="mapsvg" width="390" height="560" style="position:absolute;top:120px;left:0">
+  </svg>
+  <div id="nodes" style="position:absolute;top:120px;left:0;width:390px;height:560px"></div>
+  <!-- side events -->
+  <div style="position:absolute;left:10px;top:160px;display:flex;flex-direction:column;gap:12px" id="eventsL"></div>
+  <div style="position:absolute;right:10px;top:160px;display:flex;flex-direction:column;gap:12px" id="eventsR"></div>
+  <!-- season bar -->
+  <div style="position:absolute;bottom:170px;left:20px;right:20px;background:rgba(43,35,80,.9);border-radius:16px;padding:8px 12px;color:#fff;display:flex;align-items:center;gap:10px">
+    <div style="font-size:26px">🎟️</div>
+    <div style="flex:1">
+      <div style="font-size:12px;font-weight:600;opacity:.85">Season Pass · Tier 12</div>
+      <div style="height:10px;background:rgba(255,255,255,.2);border-radius:6px;margin-top:4px"><div style="width:60%;height:100%;background:var(--gold);border-radius:6px"></div></div>
+    </div>
+    <div style="font-size:24px">🎁</div>
+  </div>
+  <!-- play -->
+  <div style="position:absolute;bottom:92px;left:60px;right:60px">
+    <button class="btn green" style="width:100%;height:64px;font-size:28px;border-radius:22px;box-shadow:0 7px 0 #128a49">▶ Level 48</button>
+    <div class="tag" style="top:-10px;right:-6px;background:#ff3d8b">HARD 🔥</div>
+  </div>
+  <!-- nav -->
+  <div style="position:absolute;bottom:0;left:0;right:0;height:80px;background:#fff;border-radius:24px 24px 0 0;display:flex;justify-content:space-around;align-items:center;box-shadow:0 -4px 14px rgba(0,0,0,.08)" id="nav"></div>
+</div>
+
+<!-- ============ 3. LEVEL COMPLETE ============ -->
+<div class="phone" id="s3" style="background:radial-gradient(circle at 50% 35%,#9b75ff 0%,#5a2fe0 55%,#2b1a7a 100%)">
+  <div style="position:absolute;inset:-200px;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.08) 0 10deg,transparent 10deg 20deg);transform-origin:center;" ></div>
+  <div id="confetti" style="position:absolute;inset:0"></div>
+  <div class="status light"><span>9:41</span><span>●●● ᯤ ▮</span></div>
+  <div style="text-align:center;margin-top:14px;position:relative">
+    <div style="display:inline-block;background:linear-gradient(#ff8cc0,#ff3d8b);color:#fff;font-size:30px;font-weight:700;padding:6px 34px;border-radius:12px;box-shadow:0 6px 0 #b0145a;letter-spacing:1px">MASTERPIECE!</div>
+  </div>
+  <div style="display:flex;justify-content:center;gap:4px;margin-top:14px;position:relative">
+    <span style="font-size:52px;transform:rotate(-14deg) translateY(12px)">⭐</span><span style="font-size:68px">⭐</span><span style="font-size:52px;transform:rotate(14deg) translateY(12px)">⭐</span>
+  </div>
+  <div style="margin:10px auto 0;width:250px;background:#fff;border-radius:18px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);position:relative">
+    <div id="donePic" style="width:226px;height:226px;margin:0 auto"></div>
+    <div style="text-align:center;font-weight:700;margin-top:8px">Sunset Sail</div>
+    <div style="text-align:center;font-size:12px;color:var(--ink2)">Ocean Album · 4/6 collected</div>
+    <div style="position:absolute;top:-12px;right:-14px;background:var(--gold);color:#5a3200;font-weight:700;font-size:12px;padding:4px 10px;border-radius:12px;transform:rotate(10deg);box-shadow:0 3px 0 #b56d00">NEW ART!</div>
+  </div>
+  <!-- rewards -->
+  <div style="display:flex;justify-content:center;gap:10px;margin-top:18px;position:relative">
+    <div style="background:rgba(255,255,255,.15);border-radius:14px;padding:8px 14px;color:#fff;text-align:center"><div style="font-size:26px">🪙</div><div style="font-weight:700">+60</div></div>
+    <div style="background:rgba(255,255,255,.15);border-radius:14px;padding:8px 14px;color:#fff;text-align:center"><div style="font-size:26px">🎟️</div><div style="font-weight:700">+25 XP</div></div>
+    <div style="background:rgba(255,255,255,.15);border-radius:14px;padding:8px 14px;color:#fff;text-align:center"><div style="font-size:26px">🧩</div><div style="font-weight:700">+1 piece</div></div>
+  </div>
+  <div style="position:absolute;bottom:120px;left:30px;right:30px">
+    <button class="btn gold" style="width:100%;height:66px;font-size:24px;border-radius:22px;box-shadow:0 7px 0 #b56d00">▶ Claim 180 🪙 <span style="font-size:15px;font-weight:600;background:rgba(255,255,255,.5);border-radius:8px;padding:2px 8px">×3</span></button>
+    <div class="tag" style="top:-10px;left:-6px;background:#16a35a">FREE · watch short video</div>
+  </div>
+  <div style="position:absolute;bottom:62px;left:0;right:0;text-align:center;color:rgba(255,255,255,.75);font-weight:600;font-size:16px">Claim 60 only</div>
+  <div class="note" style="bottom:10px;max-width:190px">Rewarded ad ×3 multiplier. Best ad placement: highest view rate</div>
+</div>
+
+<!-- ============ 4. CONTINUE / FAIL ============ -->
+<div class="phone" id="s4" style="background:#2b2350">
+  <div class="status light"><span>9:41</span><span>●●● ᯤ ▮</span></div>
+  <div style="position:absolute;top:70px;left:0;right:0;display:flex;justify-content:center;opacity:.35;filter:blur(1px)"><div id="failBg" style="width:300px;height:300px"></div></div>
+  <div style="position:absolute;left:14px;right:14px;top:190px;bottom:30px;background:#fff;border-radius:28px;box-shadow:0 -6px 0 #ff5fa2 inset,0 20px 40px rgba(0,0,0,.4);padding:22px 18px;text-align:center">
+    <div style="font-size:44px">😱</div>
+    <div style="font-size:30px;font-weight:700;color:#ff3d8b">Tray is full!</div>
+    <div style="color:var(--ink2);font-weight:500;margin-top:4px">You were SO close…</div>
+    <!-- ring -->
+    <div style="margin:16px auto;width:150px;height:150px;border-radius:50%;background:conic-gradient(#2fd27a 0 94%,#eee 94% 100%);display:grid;place-items:center">
+      <div style="width:122px;height:122px;border-radius:50%;background:#fff;display:grid;place-items:center">
+        <div><div style="font-size:40px;font-weight:700;color:var(--green2);line-height:1">94%</div><div style="font-size:12px;color:var(--ink2);font-weight:600">only 31 beads left</div></div>
+      </div>
+    </div>
+    <button class="btn green" style="width:100%;height:60px;font-size:20px;margin-top:6px;box-shadow:0 6px 0 #128a49">▶ Free +1 Slot <span class="adbadge">AD</span></button>
+    <button class="btn purple" style="width:100%;height:60px;font-size:20px;margin-top:16px;box-shadow:0 6px 0 #3d1bb0">+3 Slots &amp; Clear Tray · 🪙 900</button>
+    <div style="margin-top:16px;background:#fff4d6;border:2px solid var(--gold);border-radius:16px;padding:10px;display:flex;align-items:center;gap:10px;text-align:left">
+      <div style="font-size:30px">💎</div>
+      <div style="flex:1"><div style="font-weight:700">Rescue Pack</div><div style="font-size:12px;color:var(--ink2)">+3 slots, 2 Magnets, 1,000 🪙</div></div>
+      <button class="btn gold" style="height:40px;padding:0 14px;font-size:16px">$1.99</button>
+    </div>
+    <div style="margin-top:16px;color:var(--ink2);font-weight:600;font-size:15px">Give up (−1 ❤️, lose progress)</div>
+  </div>
+  <div class="note" style="top:96px;max-width:170px">Fail flow: loss-aversion + 3 offers (ad / soft currency / IAP). Max 1 ad continue per level</div>
+</div>
+
+<!-- ============ 5. SHOP ============ -->
+<div class="phone" id="s5" style="background:linear-gradient(#f3f1ff,#e3ddff)">
+  <div class="status"><span>9:41</span><span>●●● ᯤ ▮</span></div>
+  <div class="hud"><div style="font-size:28px;font-weight:700">Shop</div><div class="pill"><span class="ic">🪙</span>2,480</div></div>
+  <div style="padding:6px 14px;display:flex;flex-direction:column;gap:12px">
+    <!-- starter pack -->
+    <div style="position:relative;background:linear-gradient(135deg,#ff8cc0,#7b4dff);border-radius:22px;padding:14px;color:#fff;box-shadow:0 6px 0 #4d2bb0">
+      <div class="tag" style="top:-8px;left:14px;background:#ffc83d;color:#5a3200">⏰ 23:59:12 LEFT</div>
+      <div style="display:flex;align-items:center;gap:12px;margin-top:6px">
+        <div style="font-size:54px">🎁</div>
+        <div style="flex:1">
+          <div style="font-size:22px;font-weight:700">Starter Pack</div>
+          <div style="font-size:13px;opacity:.9">5,000 🪙 · 5 boosters · No Ads 24h · 30 min ∞❤️</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px">
+        <div style="font-size:14px;font-weight:700;background:#ffc83d;color:#5a3200;border-radius:10px;padding:2px 8px">800% VALUE</div>
+        <div style="display:flex;align-items:center;gap:8px"><s style="opacity:.7">$9.99</s><button class="btn gold" style="height:42px;padding:0 20px;font-size:20px">$1.99</button></div>
+      </div>
+    </div>
+    <!-- no ads + vip -->
+    <div style="display:flex;gap:12px">
+      <div style="flex:1;background:#fff;border-radius:20px;padding:12px;text-align:center;box-shadow:0 5px 0 #d4ccf5">
+        <div style="font-size:36px">🚫📺</div><div style="font-weight:700;font-size:17px">No Ads</div><div style="font-size:11px;color:var(--ink2)">Forever. Rewards stay free</div>
+        <button class="btn green" style="width:100%;height:38px;margin-top:8px;font-size:17px">$4.99</button>
+      </div>
+      <div style="flex:1;background:linear-gradient(#2b2350,#4b3a9a);color:#fff;border-radius:20px;padding:12px;text-align:center;box-shadow:0 5px 0 #18123a;position:relative">
+        <div class="tag" style="top:-8px;right:10px;background:#ffc83d;color:#5a3200">BEST</div>
+        <div style="font-size:36px">👑</div><div style="font-weight:700;font-size:17px">VIP Club</div><div style="font-size:11px;opacity:.8">No ads · 2× coins · daily gems</div>
+        <button class="btn gold" style="width:100%;height:38px;margin-top:8px;font-size:15px">$6.99/mo</button>
+      </div>
+    </div>
+    <!-- free -->
+    <div style="background:#fff;border-radius:18px;padding:10px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 5px 0 #d4ccf5">
+      <div style="font-size:30px">📺</div><div style="flex:1"><div style="font-weight:700">Free Coins</div><div style="font-size:12px;color:var(--ink2)">Watch a video · 3/5 left today</div></div>
+      <button class="btn green" style="height:38px;padding:0 14px;font-size:16px">+50 🪙</button>
+    </div>
+    <!-- coins grid -->
+    <div style="font-weight:700;color:var(--ink2);margin-top:2px">COINS</div>
+    <div id="coins" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px"></div>
+  </div>
+</div>
+
+<!-- ============ 6. SEASON PASS ============ -->
+<div class="phone" id="s6" style="background:linear-gradient(#1e5f4a,#2f8f5b 40%,#f2c94c 140%)">
+  <div class="status light"><span>9:41</span><span>●●● ᯤ ▮</span></div>
+  <div style="text-align:center;color:#fff;margin-top:4px">
+    <div style="font-size:13px;font-weight:600;opacity:.85">SEASON 3 · ends in 18d 4h</div>
+    <div style="font-size:30px;font-weight:700;text-shadow:0 3px 0 rgba(0,0,0,.25)">🦁 Pixel Safari</div>
+  </div>
+  <div style="margin:10px 18px;background:rgba(0,0,0,.25);border-radius:14px;padding:8px 12px;color:#fff;display:flex;align-items:center;gap:10px">
+    <div style="width:42px;height:42px;border-radius:12px;background:var(--gold);color:#5a3200;font-weight:700;display:grid;place-items:center;font-size:20px">12</div>
+    <div style="flex:1"><div style="font-size:12px;font-weight:600">340 / 500 XP to Tier 13</div><div style="height:10px;background:rgba(255,255,255,.25);border-radius:6px;margin-top:4px"><div style="width:68%;height:100%;background:var(--gold);border-radius:6px"></div></div></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;padding:0 30px;color:#fff;font-weight:700;font-size:14px"><span>FREE</span><span style="color:var(--gold)">GOLDEN PASS 👑</span></div>
+  <div id="pass" style="margin:6px 14px 0;display:flex;flex-direction:column;gap:8px"></div>
+  <div style="position:absolute;bottom:26px;left:20px;right:20px">
+    <button class="btn gold" style="width:100%;height:64px;font-size:21px;border-radius:22px;box-shadow:0 7px 0 #b56d00;flex-direction:column;gap:0"><span>Unlock Golden Pass · $7.99</span><span style="font-size:12px;font-weight:600">exclusive Safari art pack + 12,000 🪙 value</span></button>
+  </div>
+</div>
+
+<!-- ============ 7. ALBUM / DAILY ============ -->
+<div class="phone" id="s7" style="background:linear-gradient(#fff6ea,#ffe6f1)">
+  <div class="status"><span>9:41</span><span>●●● ᯤ ▮</span></div>
+  <div class="hud"><div style="font-size:28px;font-weight:700">My Gallery</div><div class="pill" style="background:var(--pink)">🖼️ 47 / 320</div></div>
+  <!-- daily -->
+  <div style="margin:8px 14px;background:linear-gradient(135deg,#7b4dff,#ff5fa2);border-radius:22px;padding:12px;color:#fff;display:flex;gap:12px;align-items:center;box-shadow:0 6px 0 #4d2bb0">
+    <div style="width:84px;height:84px;background:#fff;border-radius:14px;padding:5px"><div id="dailyPic" style="width:74px;height:74px"></div></div>
+    <div style="flex:1">
+      <div style="font-size:12px;font-weight:600;opacity:.9">📅 DAILY PUZZLE · Nov 30</div>
+      <div style="font-size:20px;font-weight:700">Lucky Mushroom</div>
+      <div style="font-size:12px;opacity:.9">128,402 players finished today</div>
+      <button class="btn gold" style="height:34px;padding:0 14px;font-size:15px;margin-top:6px">Play · 2× rewards</button>
+    </div>
+  </div>
+  <!-- tabs -->
+  <div style="display:flex;gap:8px;padding:6px 14px">
+    <div style="background:var(--ink);color:#fff;border-radius:14px;padding:5px 12px;font-weight:600;font-size:14px">🌊 Ocean 4/6</div>
+    <div style="background:#fff;border-radius:14px;padding:5px 12px;font-weight:600;font-size:14px">🍓 Sweets 6/6 ✓</div>
+    <div style="background:#fff;border-radius:14px;padding:5px 12px;font-weight:600;font-size:14px">🐾 Pets 3/8</div>
+  </div>
+  <div id="album" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:8px 14px"></div>
+  <div style="margin:6px 14px;background:#fff;border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 0 #f1cfe0">
+    <div style="font-size:28px">🏆</div><div style="flex:1"><div style="font-weight:700;font-size:15px">Complete Ocean → Golden Frame</div><div style="height:8px;background:#eee;border-radius:5px;margin-top:4px"><div style="width:66%;height:100%;background:var(--pink);border-radius:5px"></div></div></div>
+  </div>
+  <div style="position:absolute;bottom:26px;left:20px;right:20px;display:flex;gap:10px">
+    <button class="btn pink" style="flex:1;height:56px;font-size:18px">📤 Share time-lapse</button>
+    <button class="btn purple" style="width:56px;height:56px;font-size:22px">🖨️</button>
+  </div>
+  <div class="note" style="top:660px;left:20px;right:20px;max-width:none;text-align:center">Shareable build time-lapse = free viral UA (TikTok/Reels)</div>
+</div>
+
+<script>
+// ---------- palettes & art ----------
+const P={k:'#2b2350',r:'#ef3b4f',R:'#b3243a',g:'#4cc75a',G:'#2a8a3f',y:'#ffe066',w:'#ffffff','.':'#fdf6ec',
+ o:'#ff9a3c',O:'#d9711f',c:'#f3e3c4',p:'#ff8cc0',b:'#5aa9ff',B:'#2b6fd6',n:'#8b5a2b',s:'#cfd6e6',v:'#9b6bff'};
+function fromStr(rows,size=16){return rows.map(r=>r.padEnd(size,'.').slice(0,size).split('').map(ch=>P[ch]||P['.']));}
+const strawberry=fromStr([
+'................','.......GG.......','.....GgggG......','....GgGggGgG....','...GggGGGGggG...',
+'....krrrrrrk....','...krrryrrrrk...','..krryrrrryrrk..','..krrrrrrrrrrk..','..kryrrryrrryk..',
+'...krrrrrrrrk...','...krryrrryrk...','....krrrrrrk....','.....krryrk.....','......krrk......','.......kk.......']);
+const mushroom=fromStr([
+'................','.....kkkkkk.....','...kkrrrrwwkk...','..krrwwrrwwrrk..','.krrwwwwrrrrrrk.',
+'.krrwwwrrrwwrrk.','krrrrrrrrwwwwrrk','krwwrrrrrwwwwrrk','kwwwwrrrrrwwrrrk','.kkkkkkkkkkkkkk.',
+'....kcccccck....','....kckcckck....','....kcccccck....','....kcccccck....','.....kkkkkk.....','................']);
+const cat=fromStr([
+'................','..k..........k..','.kok........kok.','.kpok......kopk.','.koookkkkkkoook.',
+'.koooooooooooook','kooooooooooooook','koowkoooooowkook','kookkoooooookkok','koooooppoooooook',
+'.koooookkooooook','.kooookookooook.','..kooooooooook..','...kkoooooookk..','.....kkkkkkk....','................']);
+const whale=fromStr([
+'................','................','.........w.w....','..........w.....','....BBBBBBBB....',
+'...BbbbbbbbbB...','..BbbkbbbbbbbB.B','..BbbbbbbbbbbBBB','..BwwwwwbbbbbbB.','...BwwwwwwbbB...',
+'....BBBBBBBB....','................','bb.bb.bb.bb.bb.b','.bbbbbbbbbbbbbb.','BBBBBBBBBBBBBBBB','BBBBBBBBBBBBBBBB']);
+function sunset(N=24){
+  const g=[];const sky=['#5b2a86','#5b2a86','#7d2f8f','#a3368f','#c43f8a','#e04f7f','#f0626b','#f77a5a','#ff9a3c','#ffb03c','#ffc84a','#ffd23f','#ffe066','#ffe98a'];
+  for(let y=0;y<N;y++){const row=[];for(let x=0;x<N;x++){
+    let c;
+    if(y<14){c=sky[y];const d=Math.hypot(x-15.5,y-13.5);if(d<5.2)c=d<3.5?'#fffbe0':'#fff1a8';}
+    else{c=(y<17)?'#2a7fc0':(y<20?'#1b6ca8':'#145a8f');
+      if((x*2+y*3)%9==0)c='#6fd0f0';
+      const w=Math.max(0,5-(y-14)*0.6);if(Math.abs(x-15.5)<w && (x+y)%2==0)c='#ffd23f';}
+    // boat
+    if(y>=6&&y<=15){const top=6,h=y-top;if(x>=5&&x<=5+Math.floor(h*0.55))c='#ffffff';if(x==9&&y<=15)c='#6b3b1f';if(x>=10&&x<=10+Math.floor(h*0.35)&&y>=9)c='#ff5fa2';}
+    if(y==16&&x>=3&&x<=13)c='#8b3a2b';if(y==17&&x>=4&&x<=12)c='#6b2a1f';
+    if((y==3&&(x==4||x==6))||(y==2&&x==5)||(y==4&&(x==18||x==20))||(y==3&&x==19))c='#2b2350';
+    row.push(c);}g.push(row);}
+  return g;}
+const SUN=sunset();
+
+function render(el,grid,size,opts={}){
+  const n=grid.length,gap=opts.gap??1;el.classList.add('grid');
+  el.style.gridTemplateColumns=`repeat(${n},1fr)`;el.style.gap=gap+'px';
+  el.style.width=el.style.width||size+'px';el.style.height=el.style.height||size+'px';
+  grid.forEach((row,y)=>row.forEach((c,x)=>{const d=document.createElement('div');
+    const filled=opts.filled?opts.filled(x,y):true;
+    d.className=filled?'b':'e'+(opts.plainEmpty?' plain':'');d.style.setProperty('--c',c);
+    if(opts.glow&&opts.glow(x,y)){d.style.boxShadow='0 0 6px 2px #fff,inset 0 -1.5px 0 rgba(0,0,0,.2)';}
+    el.appendChild(d);}));}
+function rnd(s){return()=>{s=(s*9301+49297)%233280;return s/233280;}}
+
+// ---------- 1. gameplay ----------
+const R=rnd(7);
+const filledFn=(x,y)=>{if(y>=13)return true; if(y>=9) return R()<0.75; return R()<0.12;};
+const fmap=SUN.map((row,y)=>row.map((c,x)=>filledFn(x,y)));
+render(document.getElementById('board'),SUN,288,{filled:(x,y)=>fmap[y][x],glow:(x,y)=>y==12&&x>8&&x<20});
+// conveyor beads
+const wrap=document.getElementById('boardWrap');const cols=['#ffe066','#ffe066','#ffe066','#ff9a3c','#ff9a3c','#c43f8a','#c43f8a','#c43f8a','#5b2a86','#5b2a86','#e04f7f'];
+let i=0;for(let t=0;t<1;t+=1/44){const L=4*300;let p=t*L;let x,y;
+  if(p<300){x=20+p;y=12}else if(p<600){x=320;y=12+(p-300)}else if(p<900){x=320-(p-600);y=312}else{x=20;y=312-(p-900)}
+  if(i%4==3){i++;continue}
+  const d=document.createElement('div');d.className='b';d.style.cssText=`position:absolute;width:11px;height:11px;left:${x-2}px;top:${y-2}px`;d.style.setProperty('--c',cols[i%cols.length]);wrap.appendChild(d);i++;}
+// arrows on track
+[[170,6,'▶'],[328,170,'▼'],[170,326,'◀'],[6,170,'▲']].forEach(([x,y,a])=>{const s=document.createElement('div');s.textContent=a;s.style.cssText=`position:absolute;left:${x-4}px;top:${y-6}px;color:#ffe066;font-size:11px`;wrap.appendChild(s)});
+function piece(shape,color,cell=12){const el=document.createElement('div');el.style.cssText=`display:grid;grid-template-columns:repeat(${shape[0].length},${cell}px);gap:1px`;
+  shape.flat().forEach(v=>{const d=document.createElement('div');d.style.width=d.style.height=cell+'px';if(v){d.className='b';d.style.setProperty('--c',color)}el.appendChild(d)});return el;}
+const tray=document.getElementById('tray');
+[[[[1,1],[1,1]],'#ff9a3c'],[[[1,1,1]],'#c43f8a'],[[[1,0],[1,1]],'#5b2a86'],null,'lock'].forEach(s=>{
+  const slot=document.createElement('div');slot.style.cssText='width:58px;height:58px;border-radius:14px;background:#efecfb;display:grid;place-items:center;box-shadow:inset 0 3px 0 rgba(0,0,0,.06)';
+  if(s==='lock'){slot.style.background='linear-gradient(#4ff09a,#1fbf68)';slot.innerHTML='<div style="text-align:center;color:#fff;font-weight:700;font-size:13px;line-height:1.1">+1<br><span class="adbadge" style="font-size:10px">AD</span></div>'}
+  else if(s){slot.appendChild(piece(s[0],s[1],11))}
+  tray.appendChild(slot)});
+// pool: stacked pieces
+const pool=document.getElementById('pool');
+const shapes=[[[[1,1,1],[0,1,0]],'#ffe066'],[[[1,1],[1,1]],'#6fd0f0'],[[[1,1,1,1]],'#2a7fc0'],[[[1,0],[1,0],[1,1]],'#ffffff'],[[[1,1],[0,1]],'#ff5fa2'],[[[1,1,1]],'#ffd23f'],[[[0,1],[1,1],[1,0]],'#1b6ca8'],[[[1,1],[1,1]],'#f0626b']];
+const pos=[[8,6],[92,0],[160,10],[250,2],[318,14],[40,62],[130,64],[220,60]];
+shapes.forEach((s,k)=>{const card=document.createElement('div');const top=k>=5;
+  card.style.cssText=`position:absolute;left:${pos[k][0]}px;top:${pos[k][1]}px;padding:7px;border-radius:12px;background:${top?'#fff':'#d9d3f3'};box-shadow:0 4px 0 ${top?'#c8c0f0':'#b9b0e3'};${top?'':'filter:brightness(.82)'}`;
+  card.appendChild(piece(s[0],s[1],13));pool.appendChild(card);
+  if(k==6){const h=document.createElement('div');h.textContent='👆';h.style.cssText='position:absolute;font-size:34px;left:34px;top:30px';card.appendChild(h)}});
+const boosters=document.getElementById('boosters');
+[['🧲','Magnet',2],['🔀','Shuffle',1],['➕','Slot',0],['🌈','Rainbow',3]].forEach(([ic,n,c])=>{const b=document.createElement('div');b.style.cssText='position:relative;text-align:center';
+  b.innerHTML=`<div style="width:60px;height:60px;border-radius:18px;background:linear-gradient(#fff,#ece8ff);box-shadow:0 5px 0 #b9b0e3;display:grid;place-items:center;font-size:30px">${ic}</div><div style="font-size:11px;font-weight:700;color:var(--ink2);margin-top:4px">${n}</div>`+
+  `<div style="position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;border-radius:11px;background:${c?'#ff3d8b':'#2fd27a'};color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 5px">${c||'+'}</div>`;boosters.appendChild(b)});
+
+// ---------- 2. map ----------
+const pts=[[205,475],[150,430],[175,370],[260,335],[200,280],[240,228],[190,178],[135,128],[205,85],[290,65]];
+const svg=document.getElementById('mapsvg');
+let dpath='M'+pts.map(p=>p.join(',')).join(' L');
+svg.innerHTML=`<path d="${dpath}" stroke="#fff" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/><path d="${dpath}" stroke="#ffffff" stroke-width="6" stroke-dasharray="2 14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const nodes=document.getElementById('nodes');
+const labels=[45,46,47,48,'🎁',49,50,'👑',51,52];
+pts.forEach((p,k)=>{const n=document.createElement('div');const L=labels[k];const done=k<3,cur=k==3;
+  const sz=cur?70:(typeof L==='string'?54:50);
+  n.style.cssText=`position:absolute;left:${p[0]-sz/2}px;top:${p[1]-sz/2}px;width:${sz}px;height:${sz}px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:${cur?26:20}px;color:#fff;`+
+   (done?'background:linear-gradient(#b493ff,#7b4dff);box-shadow:0 5px 0 #4d2bb0':cur?'background:linear-gradient(#ff8cc0,#ff3d8b);box-shadow:0 6px 0 #b0145a,0 0 0 8px rgba(255,255,255,.55),0 0 30px #fff':typeof L==='string'?'background:linear-gradient(#ffe07a,#f5a70b);box-shadow:0 5px 0 #b56d00':'background:#c9c3df;box-shadow:0 5px 0 #9a93b8;color:#7a7397');
+  n.textContent=L;nodes.appendChild(n);
+  if(done){const s=document.createElement('div');s.textContent='⭐⭐⭐';s.style.cssText=`position:absolute;left:${p[0]-24}px;top:${p[1]+24}px;font-size:12px`;nodes.appendChild(s)}
+  if(cur){const f=document.createElement('div');f.textContent='🦊';f.style.cssText=`position:absolute;left:${p[0]+38}px;top:${p[1]-30}px;font-size:40px`;nodes.appendChild(f)}
+  if(L==='👑'){const t=document.createElement('div');t.textContent='Boss art';t.style.cssText=`position:absolute;left:${p[0]-28}px;top:${p[1]+28}px;font-size:12px;font-weight:700;color:#7a4a00`;nodes.appendChild(t)}});
+// decorations
+[['🌴',30,560],['🍭',320,600],['🐚',100,600],['⛵',300,100]].forEach(([e,x,y])=>{const d=document.createElement('div');d.textContent=e;d.style.cssText=`position:absolute;left:${x}px;top:${y}px;font-size:30px;opacity:.9`;document.getElementById('s2').appendChild(d)});
+function ev(parent,ic,label,badge,bg){const d=document.createElement('div');d.style.cssText='position:relative;text-align:center;width:62px';
+  d.innerHTML=`<div style="width:56px;height:56px;margin:0 auto;border-radius:18px;background:${bg};box-shadow:0 4px 0 rgba(0,0,0,.2);display:grid;place-items:center;font-size:28px">${ic}</div><div style="font-size:10px;font-weight:700;color:#fff;background:rgba(43,35,80,.85);border-radius:8px;margin-top:-6px;position:relative;padding:1px 2px">${label}</div>`+(badge?`<div style="position:absolute;top:-6px;right:0;background:#ff3d8b;color:#fff;font-size:11px;font-weight:700;border-radius:10px;padding:0 6px">${badge}</div>`:'');parent.appendChild(d)}
+const eL=document.getElementById('eventsL'),eR=document.getElementById('eventsR');
+ev(eL,'📅','Daily','1','linear-gradient(#9b75ff,#6236f0)');ev(eL,'🏁','Race 2h','!','linear-gradient(#ff8cc0,#ff3d8b)');ev(eL,'🎡','Spin','','linear-gradient(#ffe07a,#f5a70b)');
+ev(eR,'🎁','$1.99','23h','linear-gradient(#4ff09a,#1fbf68)');ev(eR,'👥','Club','3','linear-gradient(#5aa9ff,#2b6fd6)');ev(eR,'🐷','Piggy','FULL','linear-gradient(#ffb3d1,#ff6fae)');
+const nav=document.getElementById('nav');
+[['🛒','Shop'],['🖼️','Gallery'],['🏠','Home',1],['👥','Club'],['🏆','Events']].forEach(([i,l,a])=>{const d=document.createElement('div');d.style.cssText='text-align:center;font-weight:600;font-size:11px;color:'+(a?'var(--purple2)':'#9a93b8');
+  d.innerHTML=`<div style="font-size:${a?30:24}px;${a?'background:#efe9ff;border-radius:14px;padding:2px 10px':''}">${i}</div>${l}`;nav.appendChild(d)});
+
+// ---------- 3. done ----------
+render(document.getElementById('donePic'),SUN,226);
+const conf=document.getElementById('confetti');const CR=rnd(3);const cc=['#ffc83d','#ff5fa2','#2fd27a','#5aa9ff','#fff'];
+for(let k=0;k<70;k++){const d=document.createElement('div');d.style.cssText=`position:absolute;left:${CR()*390}px;top:${CR()*560}px;width:${6+CR()*6}px;height:${10+CR()*8}px;background:${cc[k%5]};transform:rotate(${CR()*180}deg);border-radius:2px;opacity:.9`;conf.appendChild(d)}
+
+// ---------- 4. fail ----------
+const R2=rnd(11);render(document.getElementById('failBg'),SUN,300,{filled:(x,y)=>!(y<4&&R2()<0.4)});
+
+// ---------- 5. shop coins ----------
+const coinsEl=document.getElementById('coins');
+[['🪙','1,000','$0.99',''],['💰','3,200','$2.99',''],['💰','6,000','$4.99','POPULAR'],['👜','13,000','$9.99',''],['🧳','28,000','$19.99','+20%'],['🏦','75,000','$49.99','BEST VALUE']].forEach(([i,a,p,t])=>{
+  const d=document.createElement('div');d.style.cssText='position:relative;background:#fff;border-radius:18px;padding:10px 6px;text-align:center;box-shadow:0 5px 0 #d4ccf5';
+  d.innerHTML=(t?`<div class="tag" style="top:-8px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10px">${t}</div>`:'')+`<div style="font-size:34px">${i}</div><div style="font-weight:700">${a}</div><button class="btn green" style="width:100%;height:32px;margin-top:6px;font-size:15px;box-shadow:0 4px 0 #128a49">${p}</button>`;coinsEl.appendChild(d)});
+
+// ---------- 6. pass ----------
+const pass=document.getElementById('pass');
+const tiers=[[11,'🪙 200','🖼️ Lion art',1,1],[12,'🧲 ×1','💎 50 gems',1,0],[13,'🪙 300','🌈 ×3',0,0],[14,'❤️ 30m','🦒 Frame',0,0],[15,'🎁 Chest','👑 Legendary art',0,0],[16,'🪙 400','🪙 2,000',0,0]];
+tiers.forEach(([n,f,pr,got,claimPrem],k)=>{const row=document.createElement('div');row.style.cssText='display:flex;align-items:center;gap:8px';
+  const cell=(txt,prem,state)=>`<div style="flex:1;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:15px;position:relative;${prem?'background:linear-gradient(#fff2c2,#ffd166);color:#5a3200;box-shadow:0 4px 0 #c98a00':'background:rgba(255,255,255,.92);color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.2)'};${state==='done'?'opacity:.55':''}">${txt}${state==='done'?'<span style="position:absolute;right:8px;top:6px">✅</span>':''}${prem&&state!=='done'?'<span style="position:absolute;right:8px;top:6px">🔒</span>':''}${state==='claim'?'<span class="tag" style="bottom:-7px;top:auto;left:50%;transform:translateX(-50%);background:#2fd27a">CLAIM!</span>':''}</div>`;
+  row.innerHTML=cell(f,0,got?'done':(n==13?'':''))+`<div style="width:36px;height:36px;border-radius:50%;background:${n<=12?'var(--gold)':'rgba(255,255,255,.35)'};color:${n<=12?'#5a3200':'#fff'};display:grid;place-items:center;font-weight:700">${n}</div>`+cell(pr,1,'');
+  pass.appendChild(row)});
+
+// ---------- 7. album ----------
+render(document.getElementById('dailyPic'),mushroom,74,{gap:0});
+const album=document.getElementById('album');
+[[SUN,'Sunset Sail',3],[whale,'Happy Whale',3],[strawberry,'Berry',2],[cat,'Peach Cat',3],null,null].forEach((a,k)=>{
+  const c=document.createElement('div');c.style.cssText='background:#fff;border-radius:16px;padding:8px;text-align:center;box-shadow:0 4px 0 #f1cfe0';
+  const pic=document.createElement('div');pic.style.cssText='width:94px;height:94px;margin:0 auto';
+  if(a){render(pic,a[0],94,{gap:0});c.appendChild(pic);c.insertAdjacentHTML('beforeend',`<div style="font-size:12px;font-weight:700;margin-top:4px">${a[1]}</div><div style="font-size:10px">${'⭐'.repeat(a[2])}</div>`)}
+  else{pic.style.cssText+=';border-radius:10px;background:repeating-linear-gradient(45deg,#f2eef8 0 8px,#e9e3f5 8px 16px);display:grid;place-items:center;font-size:30px;color:#b9b0e3;font-weight:700';pic.textContent='?';c.appendChild(pic);c.insertAdjacentHTML('beforeend',`<div style="font-size:12px;font-weight:700;margin-top:4px;color:#9a93b8">Lvl ${k==4?52:55}</div><div style="font-size:10px">&nbsp;</div>`)}
+  album.appendChild(c)});
+</script>
+</body>
+</html>
